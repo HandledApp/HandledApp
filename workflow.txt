@@ -1,0 +1,73 @@
+# Publishes the app to GitHub Pages, and refreshes the average prices every Monday morning.
+# Runs: whenever the files change, every Monday around 6:00 a.m. Edmonton time (several tries in case GitHub is slow),
+# and any time you press "Run workflow" in the Actions tab.
+name: Publish app and refresh prices
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '5 12 * * 1'   # 6:05 a.m. in summer (MDT)
+    - cron: '5 13 * * 1'   # 6:05 a.m. in winter (MST)
+    - cron: '35 14 * * 1'  # retry
+    - cron: '5 18 * * 1'   # retry
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Refresh prices (weekly runs only)
+        id: prices
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: python3 update_prices.py
+
+      - name: Save the new prices in the repository
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "price-check"
+          git config user.email "price-check@users.noreply.github.com"
+          date -u +"Last weekly run: %Y-%m-%d %H:%M UTC" > heartbeat.txt
+          git add prices.json state.json heartbeat.txt
+          git diff --cached --quiet || (git commit -m "Weekly price check" && git push)
+
+      - name: Collect the files the app needs
+        run: |
+          mkdir _site
+          cp index.html sw.js manifest.webmanifest prices.json icon-192.png icon-512.png apple-touch-icon.png _site/
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Keep the weekly schedule switched on
+        if: github.event_name != 'push'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/site.yml/enable"
+
+      - name: Raise a red flag if the price check failed
+        if: steps.prices.outcome == 'failure'
+        run: |
+          echo "The price check could not run this week. The app was still published with the old prices."
+          exit 1

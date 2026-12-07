@@ -1,0 +1,358 @@
+{
+ "_note": "Each catalogue item maps to one or more alternatives. An alternative is a list of regular expressions that must ALL match one Statistics Canada product name (case-insensitive). A token starting with ! must NOT match. The first alternative that matches exactly one product wins. Items with no match keep their price.",
+ "items": {
+  "Bananas": [
+   [
+    "banana"
+   ]
+  ],
+  "Apples, Gala": [
+   [
+    "apple",
+    "!juice|!sauce"
+   ]
+  ],
+  "Oranges, navel": [
+   [
+    "orange",
+    "!juice"
+   ]
+  ],
+  "Strawberries": [
+   [
+    "strawberr"
+   ]
+  ],
+  "Grapes, red or green": [
+   [
+    "grape"
+   ]
+  ],
+  "Tomatoes on the vine": [
+   [
+    "tomato",
+    "!can|!juice|!sauce|!paste"
+   ]
+  ],
+  "Carrots": [
+   [
+    "carrot"
+   ]
+  ],
+  "Celery": [
+   [
+    "celery"
+   ]
+  ],
+  "Broccoli": [
+   [
+    "broccoli",
+    "!frozen"
+   ]
+  ],
+  "Bell peppers": [
+   [
+    "pepper",
+    "!black|!hot|!chili"
+   ]
+  ],
+  "Potatoes, russet": [
+   [
+    "potato",
+    "!sweet|!chip|!frozen|!fries"
+   ]
+  ],
+  "Potatoes, baby": [
+   [
+    "potato",
+    "!sweet|!chip|!frozen|!fries"
+   ]
+  ],
+  "Onions, yellow": [
+   [
+    "onion",
+    "!green"
+   ]
+  ],
+  "Mushrooms, white": [
+   [
+    "mushroom"
+   ]
+  ],
+  "Cabbage": [
+   [
+    "cabbage"
+   ]
+  ],
+  "Cucumber, English": [
+   [
+    "cucumber"
+   ]
+  ],
+  "Romaine hearts": [
+   [
+    "romaine|lettuce"
+   ]
+  ],
+  "Ground beef, lean": [
+   [
+    "ground beef",
+    "lean"
+   ],
+   [
+    "ground beef"
+   ]
+  ],
+  "Ground beef, regular": [
+   [
+    "ground beef",
+    "regular"
+   ],
+   [
+    "ground beef"
+   ]
+  ],
+  "Chicken breasts, boneless skinless": [
+   [
+    "chicken",
+    "breast"
+   ]
+  ],
+  "Chicken thighs, bone-in": [
+   [
+    "chicken",
+    "thigh"
+   ]
+  ],
+  "Chicken drumsticks": [
+   [
+    "drumstick"
+   ]
+  ],
+  "Whole chicken": [
+   [
+    "whole chicken"
+   ]
+  ],
+  "Pork chops": [
+   [
+    "pork",
+    "chop"
+   ],
+   [
+    "pork",
+    "loin"
+   ]
+  ],
+  "Pork ribs, back": [
+   [
+    "pork",
+    "rib"
+   ]
+  ],
+  "Bacon, regular": [
+   [
+    "bacon"
+   ]
+  ],
+  "Steak, striploin": [
+   [
+    "striploin"
+   ]
+  ],
+  "Steak, sirloin": [
+   [
+    "sirloin"
+   ]
+  ],
+  "Beef roast, blade or chuck": [
+   [
+    "beef",
+    "roast"
+   ],
+   [
+    "roast"
+   ]
+  ],
+  "Stewing beef": [
+   [
+    "stewing"
+   ]
+  ],
+  "Salmon fillets": [
+   [
+    "salmon",
+    "!can"
+   ]
+  ],
+  "Milk 2%, Dairyland / Natrel": [
+   [
+    "^milk",
+    "\\b4\\s*(l|litres?|liters?)\\b"
+   ]
+  ],
+  "Milk 2%": [
+   [
+    "^milk",
+    "\\b2\\s*(l|litres?|liters?)\\b"
+   ]
+  ],
+  "Milk, 1%": [
+   [
+    "^milk",
+    "\\b4\\s*(l|litres?|liters?)\\b"
+   ]
+  ],
+  "Eggs, large (Grade A)": [
+   [
+    "^eggs?",
+    "dozen|\\b12\\b"
+   ]
+  ],
+  "Eggs, large": [
+   [
+    "^eggs?",
+    "dozen|\\b12\\b"
+   ]
+  ],
+  "Butter, salted (Gay Lea / Lactantia)": [
+   [
+    "^butter",
+    "!peanut|!nut"
+   ]
+  ],
+  "Margarine (Becel)": [
+   [
+    "margarine"
+   ]
+  ],
+  "Cheddar cheese, block (Black Diamond / Cracker Barrel)": [
+   [
+    "cheese",
+    "!cream|!cottage|!slice|!single"
+   ]
+  ],
+  "Cream cheese (Philadelphia)": [
+   [
+    "cream cheese"
+   ]
+  ],
+  "Yogurt, plain (Astro / Oikos)": [
+   [
+    "yogurt|yoghurt"
+   ]
+  ],
+  "Bread, white (Dempster's / Wonder)": [
+   [
+    "bread",
+    "white"
+   ]
+  ],
+  "Bread, whole wheat (Dempster's)": [
+   [
+    "bread",
+    "whole|brown"
+   ]
+  ],
+  "Spaghetti (Barilla)": [
+   [
+    "spaghetti|pasta"
+   ]
+  ],
+  "Penne": [
+   [
+    "pasta"
+   ]
+  ],
+  "Macaroni": [
+   [
+    "pasta"
+   ]
+  ],
+  "White rice (long grain)": [
+   [
+    "rice",
+    "!brown|!instant"
+   ]
+  ],
+  "Brown rice": [
+   [
+    "rice",
+    "brown"
+   ]
+  ],
+  "Flour, all-purpose": [
+   [
+    "flour"
+   ]
+  ],
+  "Sugar, white": [
+   [
+    "sugar",
+    "!brown|!icing"
+   ]
+  ],
+  "Vegetable or canola oil": [
+   [
+    "oil",
+    "!olive"
+   ]
+  ],
+  "Olive oil": [
+   [
+    "olive oil"
+   ]
+  ],
+  "Coffee, ground": [
+   [
+    "coffee"
+   ]
+  ],
+  "Canned tomatoes, diced": [
+   [
+    "tomato",
+    "can"
+   ]
+  ],
+  "Ketchup": [
+   [
+    "ketchup"
+   ]
+  ],
+  "Orange juice": [
+   [
+    "orange juice"
+   ]
+  ],
+  "Apple juice": [
+   [
+    "apple juice"
+   ]
+  ],
+  "Frozen french fries": [
+   [
+    "french fries|fries"
+   ]
+  ],
+  "Frozen pizza": [
+   [
+    "pizza"
+   ]
+  ],
+  "Ice cream": [
+   [
+    "ice cream"
+   ]
+  ],
+  "Tuna, canned (Bumble Bee)": [
+   [
+    "tuna"
+   ]
+  ],
+  "Cereal, corn flakes or bran flakes": [
+   [
+    "cereal"
+   ]
+  ]
+ }
+}
